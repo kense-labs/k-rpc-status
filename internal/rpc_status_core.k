@@ -1,4 +1,4 @@
-namespace core;
+namespace rpc_status_core;
 import std;
 
 fn grpc_to_http(code: i64) -> i64 {
