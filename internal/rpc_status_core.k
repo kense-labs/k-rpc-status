@@ -18,8 +18,7 @@ fn grpc_to_http(code: i64) -> i64 {
     if code == 13 { return 500; } // INTERNAL
     if code == 14 { return 503; } // UNAVAILABLE
     if code == 15 { return 500; } // DATA_LOSS
-    if code == 16 { return 401; } // UNAUTHENTICATED
-    return 0;
+    return 401; // 16: UNAUTHENTICATED (caller validates 0..=16)
 }
 
 fn is_retryable(code: i64) -> bool {

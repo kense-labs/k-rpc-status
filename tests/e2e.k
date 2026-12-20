@@ -19,5 +19,12 @@ fn main() {
     // 03: isolated replay on DEADLINE_EXCEEDED
     let r4 = rpc_status::map_status(4);
     assert(r4.ok && r4.http_status == 504 && r4.retryable);
+    // diagnostic coverage
+    assert(rpc_status::status_diagnostic(0) == "ok");
+    assert(rpc_status::status_diagnostic(1) == "invalid_rpc_status_code");
+    assert(rpc_status::status_diagnostic(99) == "unknown_status_error");
+    assert(rpc_status::status_diagnostic(-1) == "unknown_status_error");
+    // edge coverage
+    assert(rpc_status::map_status(15).http_status == 500);
     print("E2E OK");
 }
