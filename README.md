@@ -1,6 +1,6 @@
 # k-rpc-status
 
-K0471 · 跨服务错误映射 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0471 · 跨服务错误映射 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 跨服务 RPC 状态码（0..16）与 HTTP 状态码映射及幂等可重试判定。
 
@@ -11,7 +11,7 @@ K0471 · 跨服务错误映射 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import rpc_status;`：
 
 ```sh
-k add kense-labs/k-rpc-status --version "^0.1.0"
+k add kense-labs/k-rpc-status --version "^0.1.1"
 k lock
 k audit
 ```
