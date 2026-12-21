@@ -11,13 +11,13 @@ struct StatusMapping {
     client_error: bool = false,
 }
 
-fn status_diagnostic(rc: i64) -> const u8[:] {
+inline fn status_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_rpc_status_code"; }
     return "unknown_status_error";
 }
 
-fn map_status(code: i64) -> StatusMapping {
+inline fn map_status(code: i64) -> StatusMapping {
     if code < 0 || code > 16 {
         return StatusMapping { ok: false, rc: 1, http_status: 500, .. };
     }
